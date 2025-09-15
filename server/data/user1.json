@@ -1,0 +1,99 @@
+{
+  "profile": {
+    "id": "p_remote_user1",
+    "name": "远端-user1"
+  },
+  "plans": [
+    {
+      "id": "pl_hiit_A",
+      "profileId": "p_remote_user1",
+      "name": "HIIT训练A：全身综合",
+      "schedule": [
+        { "weekday": 1, "time": "19:00" }
+      ],
+      "circuits": [
+        {
+          "name": "循环 1",
+          "rounds": 3,
+          "restBetweenRoundsSec": 60,
+          "exercises": [
+            { "name": "深蹲跳", "workSec": 30, "restSec": 15, "notes": "落地轻柔，膝盖缓冲；核心收紧，爆发力跳起。" },
+            { "name": "俯卧撑", "workSec": 30, "restSec": 15, "notes": "身体成一直线，核心收紧；下去至胸接近地面。" },
+            { "name": "登山者", "workSec": 30, "restSec": 15, "notes": "双手撑地，背部平直；交替提膝，核心保持稳定。" }
+          ]
+        },
+        {
+          "name": "循环 2",
+          "rounds": 3,
+          "restBetweenRoundsSec": 60,
+          "exercises": [
+            { "name": "波比跳", "workSec": 30, "restSec": 15, "notes": "动作流畅，一气呵成；落地缓冲，核心全程收紧。" },
+            { "name": "平板支撑开合跳", "workSec": 30, "restSec": 15, "notes": "核心收紧，身体稳定；双脚开合跳跃，臀部不抬高。" },
+            { "name": "卷腹", "workSec": 30, "restSec": 15, "notes": "下背部紧贴地面，颈部放松；利用腹部力量抬起上身。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl_hiit_B",
+      "profileId": "p_remote_user1",
+      "name": "HIIT训练B：下肢与核心",
+      "schedule": [
+        { "weekday": 3, "time": "19:00" }
+      ],
+      "circuits": [
+        {
+          "name": "循环 1",
+          "rounds": 3,
+          "restBetweenRoundsSec": 60,
+          "exercises": [
+            { "name": "交替弓步跳", "workSec": 30, "restSec": 15, "notes": "落地轻柔，保持平衡；前后腿膝盖均呈90度。" },
+            { "name": "侧向滑冰步", "workSec": 30, "restSec": 15, "notes": "侧向跳跃，核心稳定；后腿交叉，落地缓冲。" },
+            { "name": "仰卧举腿", "workSec": 30, "restSec": 15, "notes": "下背部紧贴地面；腹部发力，双腿缓慢下放。" }
+          ]
+        },
+        {
+          "name": "循环 2",
+          "rounds": 3,
+          "restBetweenRoundsSec": 60,
+          "exercises": [
+            { "name": "高抬腿", "workSec": 30, "restSec": 15, "notes": "膝盖抬至髋部高度；前脚掌着地，保持节奏。" },
+            { "name": "臀桥", "workSec": 30, "restSec": 15, "notes": "臀部发力向上顶起；身体成一直线，顶点稍作停留。" },
+            { "name": "自行车卷腹", "workSec": 30, "restSec": 15, "notes": "手肘交替触碰对侧膝盖；腹部持续紧张，动作连贯。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl_hiit_C",
+      "profileId": "p_remote_user1",
+      "name": "HIIT训练C：上肢与耐力",
+      "schedule": [
+        { "weekday": 5, "time": "19:00" }
+      ],
+      "circuits": [
+        {
+          "name": "循环 1",
+          "rounds": 3,
+          "restBetweenRoundsSec": 60,
+          "exercises": [
+            { "name": "军队式爬行", "workSec": 30, "restSec": 15, "notes": "核心收紧，身体保持稳定；手肘交替支撑，臀部不晃动。" },
+            { "name": "开合跳", "workSec": 30, "restSec": 15, "notes": "膝盖微屈，落地轻柔；核心收紧，保持均匀呼吸。" },
+            { "name": "超人式", "workSec": 30, "restSec": 15, "notes": "背部发力，同时抬起四肢；颈部保持中立，动作缓慢控制。" }
+          ]
+        },
+        {
+          "name": "循环 2",
+          "rounds": 3,
+          "restBetweenRoundsSec": 60,
+          "exercises": [
+            { "name": "深蹲出拳", "workSec": 30, "restSec": 15, "notes": "深蹲时背部挺直；出拳时转动核心，手臂伸直。" },
+            { "name": "触地跳", "workSec": 30, "restSec": 15, "notes": "宽距深蹲，指尖触地；跳起并拢，落地缓冲。" },
+            { "name": "平板支撑", "workSec": 30, "restSec": 15, "notes": "全身呈一直线；核心收紧，避免塌腰或抬臀。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "savedAt": 1757946079431
+}

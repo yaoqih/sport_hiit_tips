@@ -1,0 +1,442 @@
+:root {
+  --bg: #0b1220;
+  --fg: #e6edf3;
+  --muted: #8b98a5;
+  --accent: #0ea5e9;
+  --ring-bg: #1e293b;
+  --ring-fg: #e6edf3;
+  --danger: #ef4444;
+}
+
+/* Base reset and typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-top: max(0px, env(safe-area-inset-top));
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+  padding-left: max(0px, env(safe-area-inset-left));
+  padding-right: max(0px, env(safe-area-inset-right));
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 0.5rem 0;
+}
+
+p {
+  margin: 0.25rem 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Utilities */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 16px;
+}
+
+.card {
+  background: color-mix(in oklab, var(--bg) 85%, white 15%);
+  border: 1px solid color-mix(in oklab, var(--bg) 70%, white 30%);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+/* Topbar */
+#topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  backdrop-filter: blur(10px);
+  background: color-mix(in oklab, var(--bg) 75%, transparent 25%);
+  border-bottom: 1px solid color-mix(in oklab, var(--bg) 50%, white 50%);
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+#topbar .left,
+#topbar .right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#profileSelect,
+#enableNotifyBtn,
+#soundToggle {
+  min-height: 44px;
+}
+
+#notifyStatus {
+  min-width: 6em;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Main layout */
+main.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* >=768px two columns */
+@media (min-width: 768px) {
+  main.container {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  #plans, #session {
+    align-self: start;
+  }
+}
+
+/* Buttons and inputs */
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: color-mix(in oklab, var(--accent) 30%, black 70%);
+  color: white;
+  border: 1px solid color-mix(in oklab, var(--accent) 50%, black 50%);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  min-height: 44px;
+  transition: transform 0.05s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+button.danger {
+  background: color-mix(in oklab, var(--danger) 40%, black 60%);
+  border-color: color-mix(in oklab, var(--danger) 60%, black 40%);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="time"],
+select {
+  background: color-mix(in oklab, var(--bg) 85%, white 15%);
+  border: 1px solid color-mix(in oklab, var(--bg) 60%, white 40%);
+  border-radius: 10px;
+  padding: 8px 10px;
+  min-height: 40px;
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+  width: 140px;
+  height: 28px;
+}
+
+/* Plan list and editor */
+#plans .plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#planList li {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px dashed color-mix(in oklab, var(--bg) 60%, white 40%);
+}
+
+#planList li:last-child {
+  border-bottom: none;
+}
+
+#planList .name {
+  font-weight: 600;
+}
+
+#planList .muted {
+  font-size: 0.9rem;
+}
+
+#planEditor {
+  margin-top: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+#planEditor .block {
+  border: 1px dashed color-mix(in oklab, var(--bg) 60%, white 40%);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+#scheduleEditor .rowhead,
+#circuitsEditor .rowhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#scheduleEditor .rows .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 0;
+}
+
+/* Circuits and exercises */
+#circuitsEditor .circuits {
+  display: grid;
+  gap: 12px;
+}
+
+.circuit {
+  border: 1px solid color-mix(in oklab, var(--bg) 60%, white 40%);
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.circuit .row {
+  display: grid;
+  grid-template-columns: 1fr repeat(2, minmax(100px, 140px)) minmax(100px, 160px);
+  gap: 8px;
+  align-items: center;
+}
+
+.circuit .row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.exercise-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.exercise-list .ex-row {
+  display: grid;
+  grid-template-columns: 1fr repeat(2, minmax(80px, 100px)) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.exercise-list .ex-row .ex-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.btn-add-exercise,
+.btn-delete-circuit {
+  width: 100%;
+}
+
+/* Reminder */
+#reminder #nextReminderText {
+  min-height: 1.5em;
+}
+
+/* Session */
+#ring {
+  --p: 0;
+  width: 220px;
+  height: 220px;
+  margin: 12px auto;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) calc(var(--p) * 1turn), var(--ring-bg) 0);
+  display: grid;
+  place-items: center;
+}
+
+#ringInner {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ring-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 2rem;
+  font-weight: 700;
+  border: 2px solid color-mix(in oklab, var(--accent) 40%, var(--ring-bg) 60%);
+  box-shadow: inset 0 0 0 4px color-mix(in oklab, var(--bg) 85%, white 15%);
+}
+
+#phaseLabel, #stepLabel {
+  text-align: center;
+  margin: 6px 0;
+}
+
+#session .controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+#session .controls button {
+  width: 100%;
+}
+
+#sessionLog {
+  margin-top: 8px;
+}
+
+#logList li {
+  border-bottom: 1px dashed color-mix(in oklab, var(--bg) 60%, white 40%);
+  padding: 6px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Small helpers */
+.hidden {
+  display: none !important;
+}
+
+.center {
+  text-align: center;
+}
+
+/* Responsive tweaks */
+@media (max-width: 480px) {
+  #ring {
+    width: 200px;
+    height: 200px;
+  }
+  #ringInner {
+    width: 140px;
+    height: 140px;
+    font-size: 1.8rem;
+  }
+  #planList li {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Tabs */
+#viewTabs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+#viewTabs button {
+  flex: 1;
+  min-height: 44px;
+}
+#viewTabs button.active {
+  background: color-mix(in oklab, var(--accent) 50%, black 50%);
+  border-color: var(--accent);
+}
+
+/* Session head and tips */
+.session-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+#exerciseTips {
+  margin-top: 10px;
+  border: 1px dashed color-mix(in oklab, var(--bg) 60%, white 40%);
+  border-radius: 12px;
+  padding: 10px;
+  background: color-mix(in oklab, var(--bg) 85%, white 15%);
+}
+#exerciseTips h3 {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+}
+
+/* View switch */
+#viewManage.hidden,
+#viewTimer.hidden {
+  display: none !important;
+}
+
+/* Notes textarea full width in grid */
+.exercise-list .ex-row textarea {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 480px) {
+  #viewTabs {
+    position: sticky;
+    top: 56px;
+    z-index: 40;
+    background: color-mix(in oklab, var(--bg) 80%, transparent 20%);
+  }
+}

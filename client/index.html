@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0ea5e9">
+  <title>HIIT 计时与计划</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header id="topbar" class="container">
+  <div class="left">
+    <label for="profileSelect" class="sr-only">选择档案</label>
+    <select id="profileSelect" aria-label="切换档案"></select>
+  </div>
+  <div class="right">
+    <button id="soundToggle" aria-label="切换声音">声音 开</button>
+    <input id="volumeSlider" type="range" min="0" max="100" step="1" aria-label="音量">
+    <button id="enableNotifyBtn" aria-label="启用通知">启用提醒</button>
+    <span id="notifyStatus" aria-live="polite"></span>
+  </div>
+</header>
+
+<main class="container">
+  <section id="viewTabs" class="card tabs">
+    <button id="tabTimer" aria-label="切换到计时视图">计时</button>
+    <button id="tabManage" aria-label="切换到计划/设置视图">计划/设置</button>
+  </section>
+
+  <div id="viewTimer">
+    <section id="session" class="card">
+      <div id="sessionHeader" class="session-head">
+        <button id="startBtn" aria-label="开始当前选择的计划">开始</button>
+        <p id="startPlanLabel" class="muted">当前计划：—</p>
+      </div>
+      <h2 id="sessionPlanTitle">未开始</h2>
+      <div id="ring" aria-label="倒计时">
+        <div id="ringInner">00:00</div>
+      </div>
+      <p id="phaseLabel">阶段</p>
+      <p id="stepLabel">循环/轮/动作</p>
+
+      <div id="sessionControls" class="controls">
+        <button id="prevBtn" aria-label="上一步">上一步</button>
+        <button id="pauseBtn" aria-label="暂停或恢复">暂停</button>
+        <button id="nextBtn" aria-label="下一步">下一步</button>
+        <button id="extend10Btn" aria-label="延长10秒">+10s</button>
+        <button id="extend30Btn" aria-label="延长30秒">+30s</button>
+        <button id="endSessionBtn" class="danger" aria-label="结束会话">结束</button>
+      </div>
+
+      <div id="exerciseTips" class="tips">
+        <h3>动作要点</h3>
+        <p id="exerciseTipText" class="muted">—</p>
+      </div>
+
+      <details id="sessionLog">
+        <summary>日志</summary>
+        <ul id="logList" class="list"></ul>
+      </details>
+    </section>
+  </div>
+
+  <div id="viewManage">
+    <section id="plans" class="card">
+      <div class="plan-head">
+        <h2>计划</h2>
+        <button id="addPlanBtn" aria-label="新增计划">新增计划</button>
+      </div>
+      <ul id="planList" class="list"></ul>
+
+      <form id="planEditor" class="editor" autocomplete="off">
+        <h3>编辑计划</h3>
+        <label>计划名称
+          <input id="planName" type="text" placeholder="未命名计划">
+        </label>
+
+        <div id="scheduleEditor" class="block">
+          <div class="rowhead">
+            <h4>每周时间</h4>
+            <button type="button" id="addScheduleRow">添加</button>
+          </div>
+          <div class="rows"></div>
+        </div>
+
+        <div id="circuitsEditor" class="block">
+          <div class="rowhead">
+            <h4>循环</h4>
+            <button type="button" id="addCircuitBtn" class="btn-add-circuit">新增循环</button>
+          </div>
+          <div class="circuits"></div>
+        </div>
+      </form>
+    </section>
+
+    <section id="reminder" class="card">
+      <h2>提醒</h2>
+      <p id="nextReminderText">尚无即将到来的提醒</p>
+    </section>
+
+    <section id="settings" class="card">
+      <h2>设置</h2>
+      <label><input type="radio" name="timeFormat" value="24h" checked> 24小时制</label>
+      <label><input type="radio" name="timeFormat" value="12h" disabled> 12小时制（占位）</label>
+  
+      <div id="cloudStorage" class="block" style="margin-top:12px;">
+        <div class="rowhead">
+          <h4>云端存储（可选）</h4>
+        </div>
+        <label>服务器 URL
+          <input id="serverUrl" type="text" placeholder="http://localhost:3000">
+        </label>
+        <label>用户名
+          <input id="serverUser" type="text" placeholder="例如 user1">
+        </label>
+        <div class="controls" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+          <button id="loadFromServerBtn" type="button">从服务端加载</button>
+          <button id="saveToServerBtn" type="button">保存到服务端</button>
+          <span id="serverStatus" class="muted" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script defer src="./app.js"></script>
+</body>
+</html>
